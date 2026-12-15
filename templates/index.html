@@ -1,284 +1,420 @@
 {% extends "layout.html" %}
-{% block title %}Jonah Engelmann · Portfolio{% endblock %}
 {% block content %}
 
-<section id="about" class="section hero">
-  <div class="hero-text">
-    <h1>Hi, I'm Jonah Engelmann</h1>
-    <p>AI · Data · Tech Consulting. MSE in Data Science at UPenn, focused on using data and AI to solve real client problems in places where they haven't been used before.</p>
-    <div class="links">
-      <a class="btn social-btn" href="https://github.com/Joengelmann" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-        GitHub
-      </a>
-      <a class="btn social-btn" href="https://tinyurl.com/3jbkh45p" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.26 2.37 4.26 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
-        LinkedIn
-      </a>
+{# ---------- Reusable bits ---------- #}
+{% macro section_label(num, title) -%}
+<header class="section-label">
+  <span class="section-num mono">{{ num }}</span>
+  <h2 class="section-title split">{{ title }}</h2>
+</header>
+{%- endmacro %}
+
+{% macro project_tags(p, n=3) -%}
+{% if p.tags %}{{ p.tags[:n] | join(' · ') }}{% endif %}
+{%- endmacro %}
+
+{% macro hobby_photo(p, speed) -%}
+  {#- A spot with several options shows one at random per page load -#}
+  {%- if p and p.options -%}{%- set p = p.options | random -%}{%- endif -%}
+  {%- if p and p.src -%}
+  <img src="{{ p.src }}" alt="{{ p.alt or '' }}" loading="lazy" data-speed="{{ speed }}">
+  {%- else -%}
+  <div class="placeholder" data-speed="{{ speed }}"><span class="mono">Photo</span></div>
+  {%- endif -%}
+{%- endmacro %}
+
+{% macro asset(path) -%}
+{{ path if path.startswith('http') or path.startswith('/') else '/' ~ path }}
+{%- endmacro %}
+
+{% set github_svg %}<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>{% endset %}
+{% set linkedin_svg %}<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.26 2.37 4.26 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>{% endset %}
+
+
+{# ======================= HERO ======================= #}
+<section id="top" class="hero">
+  <div class="hero-top mono">
+    <span class="fade-in" style="--d:.1s">Portfolio · {{ current_year }}</span>
+    <span class="fade-in" style="--d:.2s">AI · Data · Tech Consulting</span>
+  </div>
+
+  <div class="hero-grid">
+    <h1 class="hero-name" aria-label="Jonah Engelmann">
+      <span class="line" aria-hidden="true"><span class="line-inner" style="--d:.15s">Jonah</span></span>
+      <span class="line" aria-hidden="true"><span class="line-inner" style="--d:.3s"><em>Engelmann</em><span class="hero-dot">.</span></span></span>
+    </h1>
+
+    <div class="hero-intro fade-in" style="--d:.65s">
+      <p class="hero-lede">MSE in Data Science at UPenn, focused on using data and AI to solve real client problems in places where they haven't been used before.</p>
+      <div class="hero-cta">
+        <a class="btn btn--solid magnetic" href="#work"><span>See my work</span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost magnetic" href="#contact"><span>Get in touch</span></a>
+      </div>
     </div>
-  </div>
-  <img src="{{ url_for('static', filename='img/Headshot1.png') }}" alt="Headshot" class="headshot" />
-</section>
 
-<section id="experience" class="section">
-  <h2>Experience</h2>
-
-  <ol class="exp-tl">
-    {% for job in experience %}
-    <li class="exp-item">
-      <!-- timeline node: small marker dot + plain-text date -->
-      <div class="exp-node">
-        <span class="exp-node-dot" aria-hidden="true"></span>
-        <time class="exp-date">
-          {% if '-' in job.dates %}
-          {{ job.dates.split('-')[0] | trim }}<br>
-          –<br>
-          {{ job.dates.split('-')[1] | trim }}
-          {% else %}
-          {{ job.dates }}
-          {% endif %}
-        </time>
+    <dl class="hero-facts fade-in" style="--d:.8s">
+      <div>
+        <dt class="mono">Currently</dt>
+        <dd><span>MSE, Data Science<br>University of Pennsylvania</span><span class="logo-chip"><img src="{{ url_for('static', filename='img/logos/penn.png') }}" alt="University of Pennsylvania logo"></span></dd>
       </div>
-
-      <!-- job card -->
-      <article class="exp-card">
-        <header class="exp-head">
-          <div>
-            <h3 class="exp-role">{{ job.role }}</h3>
-            <span class="exp-company">
-              <a href="{{ job.link }}" target="_blank" rel="noopener noreferrer">
-                {{ job.company }}
-              </a>
-            </span>
-            {% if job.location %}
-            <span class="exp-location">{{ job.location }}</span>
-            {% endif %}
-          </div>
-          <span class="exp-logos">
-            {% for logo in (job.logos if job.logos else [job.logo]) %}
-            <span class="exp-logo-wrap">
-              <img src="{{ logo }}" alt="{{ job.company }} logo" class="exp-logo">
-            </span>
-            {% endfor %}
-          </span>
-        </header>
-
-        {% if job.summary %}
-        <p class="exp-summary">{{ job.summary }}</p>
-        {% endif %}
-
-        {% if job.bullets and job.bullets|length > 0 %}
-        <!-- Toggle button -->
-        <button
-          class="btn exp-details-btn"
-          type="button"
-          aria-expanded="false"
-          aria-controls="exp-extra-{{ loop.index }}"
-        >
-          Details
-        </button>
-
-        <!-- Extra content (bullets) hidden by default -->
-        <div class="exp-extra" id="exp-extra-{{ loop.index }}" hidden>
-          <ul class="bullets exp-bullets">
-            {% for b in job.bullets %}<li>{{ b }}</li>{% endfor %}
-          </ul>
-        </div>
-        {% endif %}
-      </article>
-    </li>
-    {% endfor %}
-  </ol>
-</section>
-
-<section id="publications" class="section">
-  <h2>Publications</h2>
-
-  <div class="pub-list">
-    {% for pub in publications %}
-    <article class="pub-card">
-      <header class="pub-head">
-        <div class="pub-main">
-          <h3 class="pub-title">
-            {% if pub.link %}
-            <a href="{{ pub.link }}" target="_blank" rel="noopener noreferrer">
-              {{ pub.title }}
-            </a>
-            {% else %}
-            {{ pub.title }}
-            {% endif %}
-          </h3>
-
-          <div class="pub-meta">
-            {{ [pub.authors, pub.venue, pub.date or pub.year] | select | join(' · ') }}
-          </div>
-
-          {% if pub.one_liner %}
-          <p class="pub-summary">{{ pub.one_liner }}</p>
-          {% endif %}
-        </div>
-
-      </header>
-
-      {% if pub.highlights and pub.highlights|length > 0 %}
-      <button
-        class="btn pub-details-btn"
-        type="button"
-        aria-expanded="false"
-        aria-controls="pub-extra-{{ loop.index }}"
-      >
-        Details
-      </button>
-
-      <div class="pub-extra" id="pub-extra-{{ loop.index }}" hidden>
-        <ul class="bullets">
-          {% for h in pub.highlights %}
-            <li>{{ h }}</li>
-          {% endfor %}
-        </ul>
-
-        {% if pub.link or pub.pdf or pub.citation %}
-        <div class="pub-links">
-          {# DOI should use the same URL as the title link #}
-          {% if pub.link %}
-            <a class="pub-pill" href="{{ pub.link }}" target="_blank" rel="noopener noreferrer">DOI</a>
-          {% endif %}
-
-          {% if pub.pdf %}
-            <a class="pub-pill" href="{{ pub.pdf }}" target="_blank" rel="noopener noreferrer">PDF</a>
-          {% endif %}
-
-          {% if pub.citation %}
-            <button class="btn pub-pill pub-cite-btn" type="button" data-cite="{{ pub.citation | e }}">
-              Cite
-            </button>
-          {% endif %}
-        </div>
-        {% endif %}
-
+      <div>
+        <dt class="mono">Next</dt>
+        <dd><span>AI Native Technology<br>Accenture, Summer 2027</span><span class="logo-chip"><img src="{{ url_for('static', filename='img/logos/accenture-mark.svg') }}" alt="Accenture logo"></span></dd>
       </div>
-      {% endif %}
-    </article>
-    {% endfor %}
+    </dl>
+
+    <figure class="hero-portrait reveal-clip">
+      <img src="{{ url_for('static', filename='img/headshot.jpg') }}" alt="Portrait of Jonah Engelmann" data-speed="-0.06" fetchpriority="high">
+    </figure>
   </div>
+
 </section>
 
 
-<section id="projects" class="section">
-  <h2>Featured Projects</h2>
-  <div class="grid grid--featured">
-    {# Grab up to 2 featured projects #}
-    {% for p in (projects | selectattr('featured', 'equalto', true) | list)[:2] %}
-    <article class="card card--featured">
-      <img src="{{ p.image }}" alt="{{ p.title }}"{% if p.image_style == 'logo' %} class="img--logo"{% endif %}>
-
-      <div class="card-body">
-        <h3>{{ p.title }}</h3>
-        {% if p.date %}<p class="card-date">{{ p.date | month_year }}</p>{% endif %}
-        <p>{{ p.summary }}</p>
-        <button class="btn details-btn" type="button" aria-haspopup="dialog" aria-controls="project-modal">
-          Details
-        </button>
-
-        <div class="details-template" hidden>
-          <img src="{{ p.image }}" alt="{{ p.title }}" class="modal-hero{% if p.image_style == 'logo' %} img--logo{% endif %}">
-          <div class="modal-body">
-            <h3>{{ p.title }}</h3>
-            {% if p.date %}<p class="card-date">{{ p.date | month_year }}</p>{% endif %}
-            <p>{{ p.summary }}</p>
-            {% if p.highlights and p.highlights|length > 0 %}
-            <h4>Highlights</h4>
-            <ul class="bullets">
-              {% for h in p.highlights %}<li>{{ h }}</li>{% endfor %}
-            </ul>
-            {% endif %}
-            {% if p.tech and p.tech|length > 0 %}
-            <div class="meta"><strong>Tech:</strong> {{ p.tech | join(', ') }}</div>
-            {% endif %}
-            <div class="actions">
-              {% if p.links.demo %}<a href="{{ p.links.demo }}" target="_blank" rel="noopener">Live</a>{% endif %}
-              {% if p.links.github %}<a href="{{ p.links.github }}" target="_blank" rel="noopener">Code</a>{% endif %}
-              {% if p.links.report %}<a href="{{ p.links.report }}" target="_blank" rel="noopener">Report</a>{% endif %}
-              {% if p.links.slides %}<a href="{{ p.links.slides }}" target="_blank" rel="noopener">Slides</a>{% endif %}
-              {% if p.links.notebook %}<a href="{{ p.links.notebook }}" target="_blank" rel="noopener">Notebook</a>{% endif %}
-            </div>
-          </div>
-        </div>
-      </div>
-    </article>
-    {% endfor %}
-  </div>
-
-  <h2 class="projects-subhead">Other Projects</h2>
-  <div class="grid">
-    {% for p in projects | rejectattr('featured', 'equalto', true) %}
-    <article class="card">
-      <img src="{{ p.image }}" alt="{{ p.title }}"{% if p.image_style == 'logo' %} class="img--logo"{% endif %}>
-
-      <div class="card-body">
-        <h3>{{ p.title }}</h3>
-        {% if p.date %}<p class="card-date">{{ p.date | month_year }}</p>{% endif %}
-        <p>{{ p.summary }}</p>
-        <button class="btn details-btn" type="button" aria-haspopup="dialog" aria-controls="project-modal">
-          Details
-        </button>
-
-        <div class="details-template" hidden>
-          <img src="{{ p.image }}" alt="{{ p.title }}" class="modal-hero{% if p.image_style == 'logo' %} img--logo{% endif %}">
-          <div class="modal-body">
-            <h3>{{ p.title }}</h3>
-            {% if p.date %}<p class="card-date">{{ p.date | month_year }}</p>{% endif %}
-            <p>{{ p.summary }}</p>
-            {% if p.highlights and p.highlights|length > 0 %}
-            <h4>Highlights</h4>
-            <ul class="bullets">
-              {% for h in p.highlights %}<li>{{ h }}</li>{% endfor %}
-            </ul>
-            {% endif %}
-            {% if p.tech and p.tech|length > 0 %}
-            <div class="meta"><strong>Tech:</strong> {{ p.tech | join(', ') }}</div>
-            {% endif %}
-            <div class="actions">
-              {% if p.links.demo %}<a href="{{ p.links.demo }}" target="_blank" rel="noopener">Live</a>{% endif %}
-              {% if p.links.github %}<a href="{{ p.links.github }}" target="_blank" rel="noopener">Code</a>{% endif %}
-              {% if p.links.report %}<a href="{{ p.links.report }}" target="_blank" rel="noopener">Report</a>{% endif %}
-              {% if p.links.slides %}<a href="{{ p.links.slides }}" target="_blank" rel="noopener">Slides</a>{% endif %}
-              {% if p.links.notebook %}<a href="{{ p.links.notebook }}" target="_blank" rel="noopener">Notebook</a>{% endif %}
-            </div>
-          </div>
-        </div>
-      </div>
-    </article>
-    {% endfor %}
-  </div>
-</section>
-
-
-<section id="contact" class="section">
-  <h2>Contact</h2>
-  <div class="contact-card">
-    <p>Best way to reach me is by email. I'm joining Accenture this summer as an AI Native Technology Summer Analyst, and I'm always happy to connect with people working in AI, data, and tech consulting.</p>
-    <div class="contact-actions">
-      <a class="btn btn--primary" href="mailto:jonah.engelmann@gmail.com">Email Me</a>
-      <a class="btn social-btn" href="https://github.com/Joengelmann" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-        GitHub
-      </a>
-      <a class="btn social-btn" href="https://tinyurl.com/3jbkh45p" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.26 2.37 4.26 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
-        LinkedIn
-      </a>
+{# ======================= MARQUEE ======================= #}
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    {% for _ in range(2) %}
+    <div class="marquee-group">
+      <span>University of Pennsylvania</span><i>✦</i>
+      <span>Accenture</span><i>✦</i>
+      <span>The Wharton School</span><i>✦</i>
+      <span>Mortenson</span><i>✦</i>
+      <span>Santa Clara University</span><i>✦</i>
+      <span>ASONAM</span><i>✦</i>
+      <span>IJCNLP-AACL</span><i>✦</i>
+      <span>BayLearn</span><i>✦</i>
     </div>
-  </div>
-</section>
-
-<!-- Modal root (one per page) -->
-<div id="project-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
-  <div class="modal__backdrop" data-close></div>
-  <div class="modal__dialog" role="document">
-    <button class="modal__close" type="button" aria-label="Close" data-close>&times;</button>
-    <div class="modal__content"><!-- populated by JS --></div>
+    {% endfor %}
   </div>
 </div>
+
+
+{# ======================= ABOUT ======================= #}
+<section id="about" class="section" data-section="about">
+  <div class="section-grid">
+    {{ section_label('01', 'About') }}
+
+    <div class="section-body about">
+      <h3 class="about-heading split">{{ about.heading or "A little more about me." }}</h3>
+
+      <div class="about-cols">
+        <div class="about-text">
+          {% for para in about.paragraphs or [] %}
+          <p class="reveal" style="--d:{{ loop.index0 * 0.08 }}s">{{ para }}</p>
+          {% endfor %}
+        </div>
+
+        {% if about.facts %}
+        <dl class="about-facts reveal">
+          {% for f in about.facts %}
+          <div><dt class="mono">{{ f.label }}</dt><dd>{% if f.value is string %}{{ f.value }}{% else %}{% for v in f.value %}{{ v }}{% if not loop.last %}<br>{% endif %}{% endfor %}{% endif %}</dd></div>
+          {% endfor %}
+        </dl>
+        {% endif %}
+      </div>
+
+      {% if about.journey %}
+      <div class="journey">
+        <p class="about-kicker mono reveal">The route so far</p>
+        {% set ns = namespace(now=0) %}
+        {% for s in about.journey %}{% if s.status == 'now' %}{% set ns.now = loop.index0 %}{% endif %}{% endfor %}
+        <div class="journey-track" style="--fill: {{ (ns.now / ((about.journey | length) - 1)) if (about.journey | length) > 1 else 1 }}">
+        <span class="journey-line" aria-hidden="true"><span class="journey-line-fill"></span></span>
+        <ol class="journey-stops" style="--stops: {{ about.journey | length }}">
+          {% for stop in about.journey %}
+          <li class="journey-stop is-{{ stop.status or 'past' }}" style="--i: {{ loop.index0 }}">
+            <span class="journey-dot" aria-hidden="true"></span>
+            <span class="journey-label mono">{{ stop.label }}</span>
+            <span class="journey-place">{{ stop.place }}</span>
+            {% if stop.note %}<span class="journey-note">{{ stop.note }}</span>{% endif %}
+          </li>
+          {% endfor %}
+        </ol>
+        </div>
+      </div>
+      {% endif %}
+
+      {% if about.teams %}
+      <div class="fan reveal">
+        <div class="fan-head">
+          <p class="about-kicker mono">{{ about.fan_kicker or 'Minnesota, always' }}</p>
+          <p class="fan-line" data-fan-line>Lifelong fan of the {{ about.teams | map(attribute='name') | join(', ') }}.</p>
+        </div>
+        <ul class="fan-teams">
+          {% for t in about.teams %}
+          <li class="fan-team" data-season="{{ t.season }}" data-name="{{ t.name }}" style="--team: {{ t.color or 'var(--accent)' }}">
+            {% if t.logo %}
+            <span class="fan-logo"><img src="{{ t.logo }}" alt="{{ t.name }} logo" loading="lazy"><span class="fan-dot" aria-hidden="true"></span></span>
+            {% else %}
+            <span class="fan-dot" aria-hidden="true"></span>
+            {% endif %}
+            <span class="fan-name">{{ t.name }}</span>
+            <span class="fan-meta mono"><span>{{ t.league }}</span><span class="fan-status"></span></span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      {% if about.hobbies %}
+      <div class="hobbies">
+        <div class="hobbies-head">
+          <h4 class="hobbies-title split">{{ about.hobbies_title or 'Off the clock' }}</h4>
+          {% if about.hobbies_intro %}<p class="hobbies-intro reveal">{{ about.hobbies_intro }}</p>{% endif %}
+        </div>
+        {% set big = about.hobbies | selectattr('featured') | list %}
+        {% set small = about.hobbies | rejectattr('featured') | list %}
+        {% set total = about.hobbies | length %}
+        <ol class="hobby-rows">
+          {% for h in big %}
+          {% set ph = h.photos or [] %}
+          <li class="hobby-row">
+            <div class="hobby-media">
+              <figure class="hobby-photo hobby-photo--main reveal-clip">
+                <div class="hobby-frame">{{ hobby_photo(ph[0] if ph|length > 0 else none, 0.05) }}</div>
+              </figure>
+              <figure class="hobby-photo hobby-photo--second reveal-clip" style="--d:.3s">
+                <div class="hobby-frame">{{ hobby_photo(ph[1] if ph|length > 1 else none, -0.06) }}</div>
+              </figure>
+            </div>
+            <div class="hobby-body reveal" style="--d:.15s">
+              <span class="hobby-num mono">{{ '%02d' % loop.index }} / {{ '%02d' % total }}</span>
+              <h5 class="hobby-title">{{ h.title }}</h5>
+              <p class="hobby-text">{{ h.text }}</p>
+            </div>
+          </li>
+          {% endfor %}
+        </ol>
+        {% if small %}
+        <ol class="hobby-cards">
+          {% for h in small %}
+          {% set ph = h.photos or [] %}
+          <li class="hobby-card">
+            <figure class="hobby-photo reveal-clip" style="--d:{{ loop.index0 * 0.12 }}s">
+              <div class="hobby-frame">{{ hobby_photo(ph[0] if ph|length > 0 else none, 0) }}</div>
+            </figure>
+            <div class="hobby-body reveal" style="--d:{{ 0.15 + loop.index0 * 0.12 }}s">
+              <span class="hobby-num mono">{{ '%02d' % (loop.index + big|length) }} / {{ '%02d' % total }}</span>
+              <h5 class="hobby-title">{{ h.title }}</h5>
+              <p class="hobby-text">{{ h.text }}</p>
+            </div>
+          </li>
+          {% endfor %}
+        </ol>
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+
+{# ======================= EXPERIENCE ======================= #}
+<section id="experience" class="section" data-section="experience">
+  <div class="section-grid">
+    {{ section_label('02', 'Experience') }}
+
+    <ol class="section-body xp">
+      {% for job in experience %}
+      <li class="xp-item reveal">
+        <div class="xp-when mono">{{ job.dates | replace(' - ', ' – ') }}</div>
+
+        <div class="xp-main">
+          <h3 class="xp-role">{{ job.role }}</h3>
+          <p class="xp-org">
+            {% if job.link %}<a class="ulink" href="{{ job.link }}" target="_blank" rel="noopener noreferrer">{{ job.company }}</a>{% else %}{{ job.company }}{% endif %}
+            {% if job.location %}<span class="xp-loc">{{ job.location }}</span>{% endif %}
+          </p>
+          {% if job.summary %}<p class="xp-summary">{{ job.summary }}</p>{% endif %}
+
+          {% if job.bullets %}
+          <button class="toggle" type="button" aria-expanded="false" aria-controls="xp-more-{{ loop.index }}">
+            <span class="toggle-text">Details</span><i class="plus" aria-hidden="true"></i>
+          </button>
+          <div class="collapse" id="xp-more-{{ loop.index }}">
+            <div class="collapse-inner">
+              <ul class="dash-list">
+                {% for b in job.bullets %}<li>{{ b }}</li>{% endfor %}
+              </ul>
+            </div>
+          </div>
+          {% endif %}
+        </div>
+
+        <div class="xp-logos">
+          {% for logo in (job.logos if job.logos else [job.logo]) if logo %}
+          <span class="logo-chip"><img src="{{ logo }}" alt="{{ job.company }} logo" loading="lazy"></span>
+          {% endfor %}
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+
+{# ======================= WORK ======================= #}
+<section id="work" class="section" data-section="work">
+  <div class="section-grid">
+    {{ section_label('03', 'Selected Work') }}
+
+    <div class="section-body">
+      <div class="featured">
+        {% for p in featured %}
+        <article class="feature reveal" style="--d:{{ loop.index0 * 0.1 }}s">
+          <button class="feature-media{% if p.image_style == 'logo' %} is-logo{% endif %}" type="button" data-open="{{ p.slug }}" data-cursor="View" aria-label="Open details for {{ p.title }}">
+            <img src="{{ p.image }}" alt="" loading="lazy">
+            <span class="feature-index mono">0{{ loop.index }}</span>
+          </button>
+          <div class="feature-meta mono">
+            <span>{{ p.date | month_year }}</span>
+            <span>{{ project_tags(p) }}</span>
+          </div>
+          <h3 class="feature-title"><button type="button" data-open="{{ p.slug }}">{{ p.title }}</button></h3>
+          <p class="feature-summary">{{ p.summary }}</p>
+          <button class="link-arrow" type="button" data-open="{{ p.slug }}">View project <span class="arrow" aria-hidden="true">→</span></button>
+        </article>
+        {% endfor %}
+      </div>
+
+      {% if others %}
+      <div class="index-head">
+        <h3 class="index-head-title">More projects</h3>
+        <span class="mono">{{ others | length }} projects</span>
+      </div>
+      <ul class="index">
+        {% for p in others %}
+        <li class="reveal" style="--d:{{ (loop.index0 % 6) * 0.04 }}s">
+          <button class="index-row" type="button" data-open="{{ p.slug }}" data-preview="{{ p.image }}" data-preview-logo="{{ 'true' if p.image_style == 'logo' else 'false' }}">
+            <span class="index-date mono">{{ p.date | month_year }}</span>
+            <span class="index-name">{{ p.title }}</span>
+            <span class="index-tags mono">{{ project_tags(p, 2) }}</span>
+            <span class="index-arrow" aria-hidden="true">→</span>
+          </button>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- Floating image preview for the project index -->
+<div class="preview" aria-hidden="true"><div class="preview-inner"><img alt=""></div></div>
+
+
+{# ======================= PUBLICATIONS ======================= #}
+<section id="publications" class="section" data-section="publications">
+  <div class="section-grid">
+    {{ section_label('04', 'Publications') }}
+
+    <ol class="section-body pubs">
+      {% for pub in publications %}
+      <li class="pub reveal">
+        <div class="pub-when mono">
+          <span>{{ pub.year }}</span>
+          {% if pub.venue %}<span class="pub-venue">{{ pub.venue }}</span>{% endif %}
+        </div>
+        <div class="pub-main">
+          <h3 class="pub-title">
+            {% if pub.link %}<a class="ulink" href="{{ pub.link }}" target="_blank" rel="noopener noreferrer">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}
+          </h3>
+          {% if pub.authors %}<p class="pub-authors">{{ pub.authors }}</p>{% endif %}
+          {% if pub.one_liner %}<p class="pub-summary">{{ pub.one_liner }}</p>{% endif %}
+
+          {% if pub.link or pub.pdf or pub.citation or pub.highlights %}
+          <div class="pub-actions">
+            {% if pub.link %}<a class="pill" href="{{ pub.link }}" target="_blank" rel="noopener noreferrer">DOI <span aria-hidden="true">↗</span></a>{% endif %}
+            {% if pub.pdf %}<a class="pill" href="{{ pub.pdf }}" target="_blank" rel="noopener noreferrer">PDF <span aria-hidden="true">↗</span></a>{% endif %}
+            {% if pub.citation %}<button class="pill" type="button" data-copy="{{ pub.citation | trim | e }}" data-copy-msg="Citation copied">Cite</button>{% endif %}
+            {% if pub.highlights %}
+            <button class="toggle" type="button" aria-expanded="false" aria-controls="pub-more-{{ loop.index }}">
+              <span class="toggle-text">Details</span><i class="plus" aria-hidden="true"></i>
+            </button>
+            {% endif %}
+          </div>
+          {% endif %}
+
+          {% if pub.highlights %}
+          <div class="collapse" id="pub-more-{{ loop.index }}">
+            <div class="collapse-inner">
+              <ul class="dash-list">
+                {% for h in pub.highlights %}<li>{{ h }}</li>{% endfor %}
+              </ul>
+            </div>
+          </div>
+          {% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+
+{# ======================= CONTACT ======================= #}
+<section id="contact" class="contact" data-section="contact">
+  <div class="contact-inner">
+    <p class="mono contact-eyebrow"><span class="section-num">05</span> Contact</p>
+    <h2 class="contact-title split">Let's <em>chat.</em></h2>
+    <p class="contact-lede reveal">Best way to reach me is by email. I'm joining Accenture next summer as an AI Native Technology Summer Analyst, and I'm always happy to connect with people working in AI, data, and tech consulting.</p>
+
+    <div class="contact-mail reveal">
+      <a class="mail-link" href="mailto:jonah.engelmann@gmail.com" data-cursor="Email">
+        <span class="mail-text">jonah.engelmann@gmail.com</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <button class="pill" type="button" data-copy="jonah.engelmann@gmail.com" data-copy-msg="Email copied">Copy</button>
+    </div>
+
+    <div class="contact-social reveal">
+      <a class="btn btn--ghost magnetic" href="https://tinyurl.com/3jbkh45p" target="_blank" rel="noopener noreferrer">{{ linkedin_svg }}<span>LinkedIn</span></a>
+      <a class="btn btn--ghost magnetic" href="https://github.com/Joengelmann" target="_blank" rel="noopener noreferrer">{{ github_svg }}<span>GitHub</span></a>
+    </div>
+  </div>
+</section>
+
+
+{# ======================= PROJECT DETAIL TEMPLATES ======================= #}
+{% for p in featured + others %}
+<template id="tpl-{{ p.slug }}" data-title="{{ p.title }}">
+  <figure class="d-media{% if p.image_style == 'logo' %} is-logo{% endif %}">
+    <img src="{{ p.image }}" alt="{{ p.title }}">
+  </figure>
+  <div class="d-body">
+    <p class="d-meta mono">
+      <span>{{ p.date | month_year }}</span>
+      {% if p.tags %}<span>{{ p.tags | join(' · ') }}</span>{% endif %}
+    </p>
+    <h3 class="d-title">{{ p.title }}</h3>
+    <p class="d-summary">{{ p.summary }}</p>
+
+    {% if p.links.demo or p.links.github or p.links.report or p.links.slides or p.links.notebook %}
+    <div class="d-links">
+      {% if p.links.demo %}<a class="btn btn--solid" href="{{ p.links.demo }}" target="_blank" rel="noopener"><span>Live</span><span aria-hidden="true">↗</span></a>{% endif %}
+      {% if p.links.report %}<a class="btn btn--ghost" href="{{ asset(p.links.report) }}" target="_blank" rel="noopener"><span>Report</span><span aria-hidden="true">↗</span></a>{% endif %}
+      {% if p.links.slides %}<a class="btn btn--ghost" href="{{ asset(p.links.slides) }}" target="_blank" rel="noopener"><span>Slides</span><span aria-hidden="true">↗</span></a>{% endif %}
+      {% if p.links.notebook %}<a class="btn btn--ghost" href="{{ asset(p.links.notebook) }}" target="_blank" rel="noopener"><span>Notebook</span><span aria-hidden="true">↗</span></a>{% endif %}
+      {% if p.links.github %}<a class="btn btn--ghost" href="{{ p.links.github }}" target="_blank" rel="noopener">{{ github_svg }}<span>Code</span></a>{% endif %}
+    </div>
+    {% endif %}
+
+    {% if p.highlights %}
+    <h4 class="d-h mono">Highlights</h4>
+    <ul class="dash-list">
+      {% for h in p.highlights %}<li>{{ h }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if p.tech %}
+    <h4 class="d-h mono">Built with</h4>
+    <ul class="chips">
+      {% for t in p.tech %}<li>{{ t }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+</template>
+{% endfor %}
 
 {% endblock %}

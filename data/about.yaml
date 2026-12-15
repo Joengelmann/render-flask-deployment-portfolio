@@ -1,0 +1,108 @@
+# About section content.
+#
+# Hobby photos go in static/img/about/ (see the hobbies list at the bottom).
+
+heading: "It started with the Twins box scores."
+
+paragraphs:
+  - "I've been into data since I was a kid, reading the Minnesota Twins stats in the newspaper every morning. That curiosity turned into studying computer science at Santa Clara University, and then a master's in data science at Penn, because I wanted to know the field inside and out."
+  - "Along the way I learned where I add the most value: using data to solve real problems for real people. I'm good at explaining technical ideas in plain English, and my favorite part of any project is the time spent with the people it's for. Tech consulting brings all of that together."
+  - "Today I'm finishing my master's at Penn and helping build the Accenture–Wharton Skills Index. Next summer I join Accenture in New York, where I can work across industries with some of the world's biggest companies and make a real impact. Long term, I want to grow into leadership, guiding the strategy and the people behind the technology."
+
+facts:
+  - label: Hometown
+    value: Minneapolis, Minnesota
+  - label: Education
+    value:
+      - MSE in Data Science, Penn
+      - Computer Science, Santa Clara University
+  - label: Next
+    value: Accenture, New York
+
+# The route line. status: past, now or next
+journey:
+  - label: Home
+    place: Minneapolis, MN
+    note: Where it started. Still home.
+    status: past
+  - label: College
+    place: Santa Clara, CA
+    note: Undergrad on the West Coast
+    status: past
+  - label: Now
+    place: Philadelphia, PA
+    note: Master's at Penn
+    status: now
+  - label: Next
+    place: New York, NY
+    note: Joining Accenture
+    status: next
+
+# Teams show as "In season" between the start and end dates (MM-DD),
+# and the headline lists whichever teams are in season today.
+fan_kicker: Minnesota, always
+teams:
+  - name: Vikings
+    league: NFL
+    logo: "/static/img/teams/vikings.png"
+    color: "#4F2683"
+    season: "09-01..02-15"
+  - name: Timberwolves
+    league: NBA
+    logo: "/static/img/teams/timberwolves.png"
+    color: "#236192"
+    season: "10-15..06-20"
+  - name: Wild
+    league: NHL
+    logo: "/static/img/teams/wild.png"
+    color: "#1E6B47"
+    season: "10-01..06-20"
+  - name: Twins
+    league: MLB
+    logo: "/static/img/teams/twins.png"
+    color: "#D31145"
+    season: "03-20..10-31"
+
+hobbies_title: Off the clock
+hobbies_intro: "I'm always the one making plans. Whatever I'm into, I'd rather do it with a group, so most of these come with friends attached."
+# Hobbies marked featured: true get a big row with two photos; the rest
+# show as smaller cards with one photo. Put photo files in static/img/about/
+# and set src, for example  src: "/static/img/about/outdoors.jpg"
+# Leave src empty ("") for a placeholder. alt describes the photo for screen readers.
+# A photo spot can also list several options; one is picked at random on each visit:
+#   - options:
+#       - src: "/static/img/about/a.jpg"
+#         alt: "..."
+#       - src: "/static/img/about/b.jpg"
+#         alt: "..."
+# Photos display as squares. Featured hobbies: the first photo is the large one, the second the small one.
+hobbies:
+  - title: Finding the best of wherever I am
+    text: "Whether I'm traveling somewhere new or just have a free day in Philly, I'm walking all over town (my step count is ridiculous) to find the best a place has to offer: the top sights, parks, museums and things to do. Then there's the food. If there's a two-hour line for a cookie, I'm probably in it."
+    featured: true
+    photos:
+      - src: "/static/img/about/finding-1.jpg"
+        alt: "Looking at a painting in a museum gallery"
+      - src: "/static/img/about/finding-2.jpg"
+        alt: "Pizza and sandwiches shared with friends on a sidewalk"
+  - title: The outdoors
+    text: "Hiking, camping, backpacking, surfing, hammocking, and a good picnic. If there's a lighthouse or a waterfall within a few hours of wherever I'm living, I've either been there or it's on the list."
+    featured: true
+    photos:
+      - src: "/static/img/about/outdoors-1.jpg"
+        alt: "Standing on a rock cairn facing a snow-covered mountain"
+      - src: "/static/img/about/outdoors-2.jpg"
+        alt: "A camel caravan crossing desert dunes at sunset"
+  - title: Cooking & baking
+    text: "Fun, elaborate recipes, a lot of baking, and enough loaded sweet potatoes to feed a small country."
+    photos:
+      - options:
+          - src: "/static/img/about/cooking-1.jpg"
+            alt: "A homemade key lime pie"
+          - src: "/static/img/about/cooking-2.jpg"
+            alt: "Bowls of roasted sweet potatoes, broccoli and eggs"
+  - title: Ultimate frisbee
+    text: "I played all through high school and college, on my school teams and in club."
+    photos:
+      - src: "/static/img/about/frisbee-1.jpg"
+        alt: "Laying out for a catch in an ultimate frisbee game"

@@ -9,11 +9,21 @@ It showcases my experience, featured projects, and contact information.
 
 ## 🚀 Features
 
-- **Dynamic Experience & Projects**: Loaded from YAML files (`data/experience.yaml` and `data/projects.yaml`) for easy updates.
-- **Responsive Design**: Custom CSS and JavaScript for theming, dark mode toggle, and interactive UI.
-- **Featured & Other Projects**: Highlight selected projects with live demo/code/report links.
-- **Interactive Timeline**: Expandable/collapsible experience details.
-- **Modal Project Details**: View detailed highlights and links without leaving the page.
+- **Editorial design**: Instrument Serif headlines, Inter body text, a paper-and-ink palette with one accent color, and a matching dark mode.
+- **Content in YAML**: experience, projects, publications and the About section all live in `data/`, so updates never touch HTML.
+- **Motion**: line-by-line headline reveals, scroll-triggered fades and image reveals, light parallax, a scrolling marquee, count-up stats and a circular theme-switch animation (all turned off for visitors who prefer reduced motion).
+- **Interactions**: custom cursor, magnetic buttons, a project index with a cursor-following image preview, a slide-in project panel with "next project", expandable details, copy-to-clipboard for email and citations, and a fan panel that shows which Minnesota teams are in season.
+
+---
+
+## ✏️ Editing content
+
+| File | What it controls |
+|---|---|
+| `data/about.yaml` | About heading, paragraphs, quick facts, the route, teams, and hobbies with one photo each (put photos in `static/img/about/`; leave `photo` empty for a placeholder) |
+| `data/experience.yaml` | Experience entries, shown in file order. `location`, `logo`/`logos` and `bullets` are optional |
+| `data/projects.yaml` | Projects, sorted newest first by `date`. `featured: true` puts a project in the top two; `image_style: logo` shows the image uncropped on a dark panel. Links: `demo`, `github`, `report`, `slides`, `notebook` |
+| `data/publications.yaml` | Research entries. `link`, `pdf`, `citation` and `highlights` are optional |
 
 ---
 
@@ -24,15 +34,17 @@ It showcases my experience, featured projects, and contact information.
 ├── app.py                  # Flask application entry point
 ├── requirements.txt        # Python dependencies
 ├── data/                   # YAML data files for dynamic content
+│   ├── about.yaml
 │   ├── experience.yaml
-│   └── projects.yaml
+│   ├── projects.yaml
+│   └── publications.yaml
 ├── static/                 # Static assets (JS, CSS, images, PDFs)
-│   ├── main.js             # Handles theme toggle, modals, experience expand/collapse
-│   ├── styles.css          # Site-wide styles (light/dark themes, responsive layouts)
-│   ├── img/                # Images (headshot, project images, logos, favicon, etc.)
+│   ├── main.js             # Animations and interactions (theme, reveals, cursor, project panel)
+│   ├── styles.css          # Design system and all styles (light/dark, responsive)
+│   ├── img/                # Images (headshot, project images, favicon; trimmed company logos in logos/, team logos in teams/)
 │   └── report/             # Project report PDFs
 ├── templates/              # Jinja2 HTML templates
-│   ├── index.html          # Main portfolio page (experience, projects, contact)
+│   ├── index.html          # Main page (hero, about, experience, work, research, contact)
 │   └── layout.html         # Base layout with header, footer, nav, theme toggle
 └── README.md               # Project documentation
 ```
@@ -80,7 +92,7 @@ Render serves the Flask app defined in `app.py`.
 - **Backend**: Flask (Python)
 - **Frontend**: HTML, CSS, JavaScript
 - **Templating**: Jinja2
-- **Data**: YAML files (`experience.yaml`, `projects.yaml`)
+- **Data**: YAML files in `data/`
 - **Deployment**: Render
 
 ---

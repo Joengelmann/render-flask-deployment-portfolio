@@ -3,39 +3,116 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>{% block title %}Jonah Engelmann · Data Science{% endblock %}</title>
+  <title>{% block title %}Jonah Engelmann · AI, Data & Tech Consulting{% endblock %}</title>
+  <meta name="description" content="Jonah Engelmann: data science and AI. MSE in Data Science at the University of Pennsylvania, incoming AI Native Technology Summer Analyst at Accenture." />
+
+  <!-- Apply the saved or system theme before first paint (prevents a flash) -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        d.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
-  <meta name="description" content="Data science portfolio: ML, analytics, and apps by Jonah Engelmann." />
-  <link rel="icon" href="{{ url_for('static', filename='img/favicon.png') }}">
-  <!-- Open Graph -->
-  <meta property="og:title" content="Jonah Engelmann · Data Science" />
-  <meta property="og:description" content="ML, analytics, and apps." />
-  <meta property="og:image" content="{{ url_for('static', filename='img/og.png') }}">
+
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicon.svg') }}">
+  <meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E0E0C" media="(prefers-color-scheme: dark)">
+
+  <!-- Link previews -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Jonah Engelmann" />
+  <meta property="og:description" content="AI, data and tech consulting. MSE in Data Science at the University of Pennsylvania." />
+  <meta property="og:image" content="https://jonahengelmann.com/static/img/og.png">
+  <meta property="og:url" content="https://jonahengelmann.com/">
+  <meta name="twitter:card" content="summary_large_image" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Decorative layers -->
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
+
   <header id="site-header" class="nav">
-    <nav class="container">
-      <a class="brand" href="#about">JE</a>
-      <ul class="nav-links">
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#publications">Publications</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <button id="theme-toggle" class="btn" type="button" aria-label="Toggle dark mode">
-        🌙 Dark
-      </button>
-    </nav>
+    <div class="nav-inner">
+      <a class="wordmark" href="#top" aria-label="Jonah Engelmann, back to top">
+        Jonah Engelmann<span class="wordmark-dot">.</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#about" data-nav="about"><span class="nav-num">01</span>About</a>
+        <a href="#experience" data-nav="experience"><span class="nav-num">02</span>Experience</a>
+        <a href="#work" data-nav="work"><span class="nav-num">03</span>Work</a>
+        <a href="#publications" data-nav="publications"><span class="nav-num">04</span>Publications</a>
+        <a href="#contact" data-nav="contact"><span class="nav-num">05</span>Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch color theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <main class="container">
+  <!-- Full-screen menu (small screens) -->
+  <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+    <nav aria-label="Sections">
+      <a href="#about"><span class="nav-num">01</span>About</a>
+      <a href="#experience"><span class="nav-num">02</span>Experience</a>
+      <a href="#work"><span class="nav-num">03</span>Work</a>
+      <a href="#publications"><span class="nav-num">04</span>Publications</a>
+      <a href="#contact"><span class="nav-num">05</span>Contact</a>
+    </nav>
+  </div>
+
+  <main id="main">
     {% block content %}{% endblock %}
   </main>
 
-  <footer class="container footer">
-    <span>© {{ current_year }} Jonah Engelmann</span>
-    <span>· Made from scratch with Flask, Jinja, and vanilla web tech (HTML/CSS/JS)</span>
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>© {{ current_year }} Jonah Engelmann</span>
+      <span class="footer-mid">Philadelphia, PA</span>
+      <a href="#top" class="footer-top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
   </footer>
+
+  <!-- Project details panel -->
+  <div id="drawer" class="drawer" aria-hidden="true">
+    <div class="drawer-backdrop" data-close></div>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Project details" tabindex="-1">
+      <div class="drawer-bar">
+        <span class="drawer-count mono"></span>
+        <button class="drawer-close" type="button" data-close>Close <span aria-hidden="true">✕</span></button>
+      </div>
+      <div class="drawer-content"></div>
+      <div class="drawer-foot">
+        <button class="drawer-next" type="button">
+          <span class="mono">Next project</span>
+          <span class="drawer-next-title"></span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" role="status" aria-live="polite"></div>
 
   <script src="{{ url_for('static', filename='main.js') }}"></script>
 </body>
