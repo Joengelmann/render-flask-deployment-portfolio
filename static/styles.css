@@ -142,6 +142,9 @@ body {
 }
 .card-body { padding: 1rem; }
 .card h3 { margin: 0 0 .5rem; color: var(--text); }
+.card .card-date,
+.modal__content .card-date { margin: -.3rem 0 .5rem; color: var(--muted); font-size: .85rem; }
+.modal__content .card-date { margin: 0 0 .5rem; }
 .bullets { margin: .5rem 0; padding-left: 1.25rem; }
 .meta { color: var(--muted); font-size: .9rem; margin-top: .25rem; }
 .actions a { margin-right: .75rem; }
@@ -473,6 +476,7 @@ body.modal-open { overflow: hidden; }
 .exp-logo { width: 100%; height: 100%; object-fit: contain; }
 .exp-role { margin: 0; font-size: 1.05rem; line-height: 1.2; color: var(--text); }
 .exp-company { display: inline-block; margin-top: .15rem; color: var(--accent); font-weight: 600; }
+.exp-location { display: block; margin-top: .1rem; color: var(--muted); font-size: .9rem; }
 .exp-summary { margin: .4rem 0 .6rem; color: var(--text); }
 .exp-bullets { margin: .5rem 0 0 .95rem; }
 
@@ -541,4 +545,18 @@ a:focus {
 
 a:visited {
   color: var(--accent); /* keep same as normal */
+}
+
+/* Logo-style project images (opt in with image_style: logo in projects.yaml):
+   show the whole image uncropped on a dark panel so light text stays readable */
+.card img.img--logo,
+.modal__content .modal-hero.img--logo {
+  object-fit: contain;
+  background: #151a21;
+  padding: 1.25rem;
+  box-sizing: border-box;
+}
+.modal__content .modal-hero.img--logo {
+  height: auto;
+  align-self: start;
 }

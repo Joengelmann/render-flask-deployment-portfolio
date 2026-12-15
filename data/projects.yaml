@@ -1,9 +1,48 @@
-- title: Stock Sentiment vs Market Movement
+- title: First Bite
   featured: true
+  summary: Built a restaurant discovery web app that combines Yelp and Google reviews of Pennsylvania restaurants into one fair score.
+  tech: [React, Node.js, Express, PostgreSQL, AWS, Python]
+  links: { report: "static/report/FirstBite.pdf", github: "https://github.com/lsgordon/CIS5500-final-project" }
+  image: "/static/img/FirstBite.png"
+  image_style: logo
+  highlights:
+    - Matched about 8,000 restaurants listed on both Yelp and Google, even though the two sites share no common IDs, and brought nearly 10 million reviews into one database.
+    - Ranked restaurants with a combined score that stops a place with a handful of perfect reviews from beating one with thousands of great ones.
+    - Built city leaderboards, a hidden gems finder, an interactive map, swipe-to-like recommendations, and a search box that understands requests like "cheap thai in pittsburgh."
+  tags: [Web App, Databases, Full Stack, Data Engineering]
+  date: 2026-12
+
+- title: Barnes Foundation Membership Marketing
+  featured: true
+  summary: Tested whether the Barnes Foundation's mail campaigns bring in membership revenue, and predicted which members are worth mailing.
+  tech: [Python, pandas, scikit-learn, LightGBM]
+  links: { slides: "static/report/Barnes.pdf", notebook: "static/report/Barnes.html" }
+  image: "/static/img/Barnes.webp"
+  highlights:
+    - Combined the art museum's donation and mailing records into a dataset of more than 77,000 letters sent to members.
+    - Found that mail campaigns brought in no measurable extra membership revenue, while new sign-ups rose about 19% whenever a special exhibition was open.
+    - Showed that members whose memberships had recently lapsed, and members living near Philadelphia, are the most likely to respond.
+    - Built a model that ranks members by expected revenue. Mailing only the top 10% would have captured 65% of the revenue.
+  tags: [Marketing, ML, Statistics, Nonprofit]
+  date: 2026-12
+
+- title: Treasury Yield Forecasting
+  summary: Put machine learning up against a simple "no change" guess at forecasting next-day moves in the 10-year U.S. Treasury yield.
+  tech: [Python, scikit-learn]
+  links: { report: "static/report/Treasury.pdf", github: "https://github.com/lourinhos/treasuries" }
+  image: "/static/img/Stock.jpg"
+  highlights:
+    - Built and compared linear, nearest-neighbor, and random forest models on six years of daily Treasury yield data.
+    - Committed to the main test before seeing any results, then scored every model on two untouched years of data (2024–2025) to keep the findings honest.
+    - Found that no model reliably beat the "no change" forecast, adding to the evidence that day-to-day bond yield moves are extremely hard to predict.
+  tags: [Finance, Time Series, ML, Forecasting]
+  date: 2026-12
+
+- title: Stock Sentiment vs Market Movement
   summary: Analyzed how Reddit investor sentiment aligns with stock market behavior using NLP and time series analysis.
   tech: [Python, PyTorch, transformers, statsmodels, yfinance]
   links: { report: "static/report/Stock.pdf", github: "https://github.com/Joengelmann/stock-sentiments" }
-  image: "/static/img/Stock.jpg"
+  image: "/static/img/Reddit.jpg"
   highlights:
     - Applied RoBERTa-based sentiment analysis to WallStreetBets posts and aligned daily sentiment with stock returns
     - Used Pearson correlation and Granger causality to study lead-lag relationships between sentiment and price movements
@@ -12,7 +51,6 @@
   date: 2025-11
 
 - title: MorningMotivationBot
-  featured: true
   summary: Flask web app that delivers personalized motivational messages, haikus, images, and music based on user mood.
   tech: [Flask, OpenAI GPT-4o, DALL·E, TextBlob, Python]
   links: {github: "https://github.com/Joengelmann/MorningMotivationBot"}

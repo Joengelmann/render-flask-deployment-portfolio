@@ -30,9 +30,13 @@
       <div class="exp-node">
         <span class="exp-node-dot" aria-hidden="true"></span>
         <time class="exp-date">
+          {% if '-' in job.dates %}
           {{ job.dates.split('-')[0] | trim }}<br>
           –<br>
           {{ job.dates.split('-')[1] | trim }}
+          {% else %}
+          {{ job.dates }}
+          {% endif %}
         </time>
       </div>
 
@@ -46,6 +50,9 @@
                 {{ job.company }}
               </a>
             </span>
+            {% if job.location %}
+            <span class="exp-location">{{ job.location }}</span>
+            {% endif %}
           </div>
           <span class="exp-logos">
             {% for logo in (job.logos if job.logos else [job.logo]) %}
@@ -60,6 +67,7 @@
         <p class="exp-summary">{{ job.summary }}</p>
         {% endif %}
 
+        {% if job.bullets and job.bullets|length > 0 %}
         <!-- Toggle button -->
         <button
           class="btn exp-details-btn"
@@ -72,12 +80,11 @@
 
         <!-- Extra content (bullets) hidden by default -->
         <div class="exp-extra" id="exp-extra-{{ loop.index }}" hidden>
-          {% if job.bullets and job.bullets|length > 0 %}
           <ul class="bullets exp-bullets">
             {% for b in job.bullets %}<li>{{ b }}</li>{% endfor %}
           </ul>
-          {% endif %}
         </div>
+        {% endif %}
       </article>
     </li>
     {% endfor %}
@@ -163,19 +170,21 @@
     {# Grab up to 2 featured projects #}
     {% for p in (projects | selectattr('featured', 'equalto', true) | list)[:2] %}
     <article class="card card--featured">
-      <img src="{{ p.image }}" alt="{{ p.title }}">
+      <img src="{{ p.image }}" alt="{{ p.title }}"{% if p.image_style == 'logo' %} class="img--logo"{% endif %}>
 
       <div class="card-body">
         <h3>{{ p.title }}</h3>
+        {% if p.date %}<p class="card-date">{{ p.date | month_year }}</p>{% endif %}
         <p>{{ p.summary }}</p>
         <button class="btn details-btn" type="button" aria-haspopup="dialog" aria-controls="project-modal">
           Details
         </button>
 
         <div class="details-template" hidden>
-          <img src="{{ p.image }}" alt="{{ p.title }}" class="modal-hero">
+          <img src="{{ p.image }}" alt="{{ p.title }}" class="modal-hero{% if p.image_style == 'logo' %} img--logo{% endif %}">
           <div class="modal-body">
             <h3>{{ p.title }}</h3>
+            {% if p.date %}<p class="card-date">{{ p.date | month_year }}</p>{% endif %}
             <p>{{ p.summary }}</p>
             {% if p.highlights and p.highlights|length > 0 %}
             <h4>Highlights</h4>
@@ -190,6 +199,8 @@
               {% if p.links.demo %}<a href="{{ p.links.demo }}" target="_blank" rel="noopener">Live</a>{% endif %}
               {% if p.links.github %}<a href="{{ p.links.github }}" target="_blank" rel="noopener">Code</a>{% endif %}
               {% if p.links.report %}<a href="{{ p.links.report }}" target="_blank" rel="noopener">Report</a>{% endif %}
+              {% if p.links.slides %}<a href="{{ p.links.slides }}" target="_blank" rel="noopener">Slides</a>{% endif %}
+              {% if p.links.notebook %}<a href="{{ p.links.notebook }}" target="_blank" rel="noopener">Notebook</a>{% endif %}
             </div>
           </div>
         </div>
@@ -202,19 +213,21 @@
   <div class="grid">
     {% for p in projects | rejectattr('featured', 'equalto', true) %}
     <article class="card">
-      <img src="{{ p.image }}" alt="{{ p.title }}">
+      <img src="{{ p.image }}" alt="{{ p.title }}"{% if p.image_style == 'logo' %} class="img--logo"{% endif %}>
 
       <div class="card-body">
         <h3>{{ p.title }}</h3>
+        {% if p.date %}<p class="card-date">{{ p.date | month_year }}</p>{% endif %}
         <p>{{ p.summary }}</p>
         <button class="btn details-btn" type="button" aria-haspopup="dialog" aria-controls="project-modal">
           Details
         </button>
 
         <div class="details-template" hidden>
-          <img src="{{ p.image }}" alt="{{ p.title }}" class="modal-hero">
+          <img src="{{ p.image }}" alt="{{ p.title }}" class="modal-hero{% if p.image_style == 'logo' %} img--logo{% endif %}">
           <div class="modal-body">
             <h3>{{ p.title }}</h3>
+            {% if p.date %}<p class="card-date">{{ p.date | month_year }}</p>{% endif %}
             <p>{{ p.summary }}</p>
             {% if p.highlights and p.highlights|length > 0 %}
             <h4>Highlights</h4>
@@ -229,6 +242,8 @@
               {% if p.links.demo %}<a href="{{ p.links.demo }}" target="_blank" rel="noopener">Live</a>{% endif %}
               {% if p.links.github %}<a href="{{ p.links.github }}" target="_blank" rel="noopener">Code</a>{% endif %}
               {% if p.links.report %}<a href="{{ p.links.report }}" target="_blank" rel="noopener">Report</a>{% endif %}
+              {% if p.links.slides %}<a href="{{ p.links.slides }}" target="_blank" rel="noopener">Slides</a>{% endif %}
+              {% if p.links.notebook %}<a href="{{ p.links.notebook }}" target="_blank" rel="noopener">Notebook</a>{% endif %}
             </div>
           </div>
         </div>
@@ -242,7 +257,7 @@
 <section id="contact" class="section">
   <h2>Contact</h2>
   <div class="contact-card">
-    <p>Best way to reach me is by email. I'm currently exploring summer opportunities in tech, AI, and data consulting, and always happy to connect with people working in these industries.</p>
+    <p>Best way to reach me is by email. I'm joining Accenture this summer as an AI Native Technology Summer Analyst, and I'm always happy to connect with people working in AI, data, and tech consulting.</p>
     <div class="contact-actions">
       <a class="btn btn--primary" href="mailto:jonah.engelmann@gmail.com">Email Me</a>
       <a class="btn social-btn" href="https://github.com/Joengelmann" target="_blank" rel="noopener noreferrer">

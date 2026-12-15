@@ -1,16 +1,28 @@
+- company: Accenture
+  role: AI Native Technology Summer Analyst
+  location: New York, NY
+  dates: Summer 2027
+  summary: Incoming, starting June 2027.
+  logo: "/static/img/Accenture.webp"
+  link: "https://www.accenture.com/"
+
 - company: Accenture & The Wharton School
   role: Technical Assistant, Accenture-Wharton Skills Index 2.0
+  location: Philadelphia, PA
   dates: Sep 2026 - Feb 2027
-  summary: Joining the Wharton AI & Analytics Initiative to work with Accenture on how agentic AI is reshaping skill demand and workforce strategy across industries.
+  summary: Helped build the Accenture–Wharton Skills Index 2.0, research comparing the skills employers want with the skills workers have, to show where skills are in short supply, which skills raise pay the most, and how AI is changing demand.
   logos:
     - "/static/img/Wharton_Logo_Circle-1.png"
     - "/static/img/Accenture.webp"
   link: "https://ai-analytics.wharton.upenn.edu/"
   bullets:
-    - Starting in late September 2026.
+    - Led the skill valuation work across all 9 countries, building a machine learning model trained on millions of job postings in each country.
+    - Estimated the pay boost each skill brings by comparing salaries for the same job with and without that skill, showing which skills employers pay the most for.
+    - Publishing the index with Wharton and Accenture in February 2027.
 
 - company: Mortenson
   role: Artificial Intelligence Intern
+  location: Minneapolis, MN
   dates: Jun 2026 - Aug 2026
   summary: Built a team of AI agents at Mortenson that automates the time-intensive process of putting together project proposals, turning a job that used to eat up an entire work week into one that takes about two hours.
   logo: "/static/img/MortLogo2.jpeg"
@@ -22,6 +34,7 @@
 
 - company: Mortenson
   role: Data Science Intern
+  location: Minneapolis, MN
   dates: Jun 2025 - Sep 2025
   summary: Delivered end-to-end data science solutions at Mortenson, building machine learning pipelines, a Flask app for executives, and Fabric and Power BI analytics to improve labor forecasting and financial decisions.
   logo: "/static/img/MortLogo2.jpeg"
@@ -35,6 +48,7 @@
 
 - company: The Cloud Lab, SCU Department of Computer Science and Engineering
   role: AI Researcher
+  location: Santa Clara, CA
   dates: Mar 2024 - Jun 2025
   summary: Led a research project resulting in a peer-reviewed publication demonstrating that LLM coding performance is often driven by memorization rather than reasoning, using ELEET—an automated evaluation framework I built to run large-scale, reproducible benchmarks across modern language models.
   logo: "/static/img/SCULogo.png"
@@ -47,6 +61,7 @@
 
 - company: MN Veterans Hospital, Minneapolis Adaptive Design & Engineering
   role: Database Intern
+  location: Minneapolis, MN
   dates: Jun 2023 - Sep 2023
   summary: Built a full-stack app for veterans in stand-up wheelchairs that converts accelerometer data into precise angles and positioning/standing visuals, recognized with SCU’s REAL Award.
   logo: "/static/img/VALogo.jpeg"
