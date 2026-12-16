@@ -16,3 +16,6 @@ ENV/
 # Editor
 .vscode/
 .idea/
+
+# Static build output (python build.py)
+build/

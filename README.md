@@ -11,7 +11,7 @@ It showcases my experience, featured projects, and contact information.
 
 - **Editorial design**: Instrument Serif headlines, Inter body text, a paper-and-ink palette with one accent color, and a matching dark mode.
 - **Content in YAML**: experience, projects, publications and the About section all live in `data/`, so updates never touch HTML.
-- **Motion**: line-by-line headline reveals, scroll-triggered fades and image reveals, light parallax, a scrolling marquee, count-up stats and a circular theme-switch animation (all turned off for visitors who prefer reduced motion).
+- **Motion**: line-by-line headline reveals, scroll-triggered fades and image reveals, light parallax, a scrolling marquee and a circular theme-switch animation (all turned off for visitors who prefer reduced motion).
 - **Interactions**: custom cursor, magnetic buttons, a project index with a cursor-following image preview, a slide-in project panel with "next project", expandable details, copy-to-clipboard for email and citations, and a fan panel that shows which Minnesota teams are in season.
 
 ---
@@ -81,9 +81,13 @@ It showcases my experience, featured projects, and contact information.
 
 ## 📦 Deployment
 
-This project is deployed on **Render**.  
-The `requirements.txt` file ensures dependencies are installed automatically.  
-Render serves the Flask app defined in `app.py`.
+The site is deployed on **Render** as a free **Static Site**, so it never sleeps and loads from a CDN.
+
+- `python build.py` runs the Flask app once and writes the finished site to `build/` (`index.html` plus `static/`).
+- Render settings: **Build command** `pip install -r requirements.txt && python build.py`, **Publish directory** `build`.
+- Every push to `main` rebuilds and redeploys automatically.
+
+To preview locally, run `flask --app app run` as usual. `app.py` is still a normal Flask server, so the site can move back to a Render **Web Service** (start command `gunicorn app:app`) any time something needs a real server.
 
 ---
 

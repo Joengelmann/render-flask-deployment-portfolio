@@ -14,10 +14,12 @@
 {%- endmacro %}
 
 {% macro hobby_photo(p, speed) -%}
-  {#- A spot with several options shows one at random per page load -#}
-  {%- if p and p.options -%}{%- set p = p.options | random -%}{%- endif -%}
+  {#- A spot with several options: the first is in the HTML, and main.js
+      swaps in a random one on each visit (works on static hosting) -#}
+  {%- set opts = p.options if p and p.options else none -%}
+  {%- if opts -%}{%- set p = opts[0] -%}{%- endif -%}
   {%- if p and p.src -%}
-  <img src="{{ p.src }}" alt="{{ p.alt or '' }}" loading="lazy" data-speed="{{ speed }}">
+  <img src="{{ p.src }}" alt="{{ p.alt or '' }}" loading="lazy" data-speed="{{ speed }}"{% if opts %} data-options='{{ opts | tojson }}'{% endif %}>
   {%- else -%}
   <div class="placeholder" data-speed="{{ speed }}"><span class="mono">Photo</span></div>
   {%- endif -%}
@@ -34,7 +36,7 @@
 {# ======================= HERO ======================= #}
 <section id="top" class="hero">
   <div class="hero-top mono">
-    <span class="fade-in" style="--d:.1s">Portfolio · {{ current_year }}</span>
+    <span class="fade-in" style="--d:.1s">Portfolio · <span data-year>{{ current_year }}</span></span>
     <span class="fade-in" style="--d:.2s">AI · Data · Tech Consulting</span>
   </div>
 

@@ -12,6 +12,21 @@
   const lerp = (a, b, t) => a + (b - a) * t;
   const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 
+  /* ---------------- Things that change per visit ----------------
+     The site is served as static files, so these run in the browser. */
+  const year = String(new Date().getFullYear());
+  $$('[data-year]').forEach((el) => { el.textContent = year; });
+
+  // Photo spots with several options show one at random. The images are
+  // lazy-loaded and below the fold, so the swap happens before any download.
+  $$('img[data-options]').forEach((img) => {
+    try {
+      const opts = JSON.parse(img.dataset.options);
+      const pick = opts[Math.floor(Math.random() * opts.length)];
+      if (pick && pick.src) { img.src = pick.src; img.alt = pick.alt || ''; }
+    } catch (e) { /* keep the default photo */ }
+  });
+
   /* ---------------- Theme (with circular reveal) ---------------- */
   const themeBtn = $('#theme-toggle');
   const THEME_KEY = 'theme';
