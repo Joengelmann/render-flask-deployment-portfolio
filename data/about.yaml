@@ -2,12 +2,14 @@
 #
 # Hobby photos go in static/img/about/ (see the hobbies list at the bottom).
 
-heading: "It started with the Twins box scores."
+heading: "It started with the"
+# Shown after the heading, in the accent color
+heading_accent: "Twins box scores."
 
 paragraphs:
   - "I've been into data since I was a kid, reading the Minnesota Twins stats in the newspaper every morning. That curiosity turned into studying computer science at Santa Clara University, and then a master's in data science at Penn, because I wanted to know the field inside and out."
   - "Along the way I learned where I add the most value: using data to solve real problems for real people. I'm good at explaining technical ideas in plain English, and my favorite part of any project is the time spent with the people it's for. Tech consulting brings all of that together."
-  - "Today I'm finishing my master's at Penn and helping build the Accenture–Wharton Skills Index. Next summer I join Accenture in New York, where I can work across industries with some of the world's biggest companies and make a real impact. Long term, I want to grow into leadership, guiding the strategy and the people behind the technology."
+  - "Today I'm finishing my master's at Penn and helping build the Accenture–Wharton Skills Index. This summer I join Accenture in New York, where I can work across industries with some of the world's biggest companies and make a real impact. Long term, I want to grow into leadership, guiding the strategy and the people behind the technology."
 
 facts:
   - label: Hometown

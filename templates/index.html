@@ -43,20 +43,20 @@
   <div class="hero-grid">
     <h1 class="hero-name" aria-label="Jonah Engelmann">
       <span class="line" aria-hidden="true"><span class="line-inner" style="--d:.15s">Jonah</span></span>
-      <span class="line" aria-hidden="true"><span class="line-inner" style="--d:.3s"><em>Engelmann</em><span class="hero-dot">.</span></span></span>
+      <span class="line" aria-hidden="true"><span class="line-inner" style="--d:.3s">Engelmann</span></span>
     </h1>
 
     <div class="hero-intro fade-in" style="--d:.65s">
       <p class="hero-lede">MSE in Data Science at UPenn, focused on using data and AI to solve real client problems in places where they haven't been used before.</p>
       <div class="hero-cta">
-        <a class="btn btn--solid magnetic" href="#work"><span>See my work</span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--accent magnetic" href="#work"><span>See my work</span><span class="arrow" aria-hidden="true">→</span></a>
         <a class="btn btn--ghost magnetic" href="#contact"><span>Get in touch</span></a>
       </div>
     </div>
 
     <dl class="hero-facts fade-in" style="--d:.8s">
       <div>
-        <dt class="mono">Currently</dt>
+        <dt class="mono is-now"><span class="live-dot" aria-hidden="true"></span>Currently</dt>
         <dd><span>MSE, Data Science<br>University of Pennsylvania</span><span class="logo-chip"><img src="{{ url_for('static', filename='img/logos/penn.png') }}" alt="University of Pennsylvania logo"></span></dd>
       </div>
       <div>
@@ -98,7 +98,7 @@
     {{ section_label('01', 'About') }}
 
     <div class="section-body about">
-      <h3 class="about-heading split">{{ about.heading or "A little more about me." }}</h3>
+      <h3 class="about-heading split">{{ about.heading or "A little more about me." }}{% if about.heading_accent %} <span class="accent">{{ about.heading_accent }}</span>{% endif %}</h3>
 
       <div class="about-cols">
         <div class="about-text">
@@ -359,8 +359,8 @@
 <section id="contact" class="contact" data-section="contact">
   <div class="contact-inner">
     <p class="mono contact-eyebrow"><span class="section-num">05</span> Contact</p>
-    <h2 class="contact-title split">Let's <em>chat.</em></h2>
-    <p class="contact-lede reveal">Best way to reach me is by email. I'm joining Accenture next summer as an AI Native Technology Summer Analyst, and I'm always happy to connect with people working in AI, data, and tech consulting.</p>
+    <h2 class="contact-title split">Let's <span class="accent">chat</span></h2>
+    <p class="contact-lede reveal">Best way to reach me is by email. I'm joining Accenture this summer as an AI Native Technology Summer Analyst, and I'm always happy to connect with people working in AI, data, and tech consulting.</p>
 
     <div class="contact-mail reveal">
       <a class="mail-link" href="mailto:jonah.engelmann@gmail.com" data-cursor="Email">

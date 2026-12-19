@@ -12,7 +12,7 @@
   --ink-2: #3B3933;
   --muted: #7A756B;
   --rule: #D8D2C5;
-  --accent: #B4532A;
+  --accent: #8A00E6;
   --accent-soft: color-mix(in oklab, var(--accent) 14%, transparent);
   --on-ink: #F4F1EA;
   --logo-bg: #191814;
@@ -40,7 +40,7 @@ html[data-theme="dark"] {
   --ink-2: #C4BFB4;
   --muted: #8E897E;
   --rule: #2B2A25;
-  --accent: #E0855A;
+  --accent: #B266FF;
   --on-ink: #0E0E0C;
   --logo-bg: #1B1A16;
   --backdrop: rgba(0, 0, 0, .6);
@@ -71,7 +71,7 @@ h1, h2, h3, h4, p, figure, dl, dd { margin: 0; }
 h2, h3, h4, h5 { text-wrap: balance; }
 p { text-wrap: pretty; }
 em { font-style: italic; }
-::selection { background: var(--accent); color: #fff; }
+::selection { background: var(--accent); color: var(--paper); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
 
 .mono {
@@ -125,7 +125,7 @@ em { font-style: italic; }
 }
 .cursor-label {
   font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
-  color: #fff; opacity: 0; transform: scale(.6);
+  color: var(--paper); opacity: 0; transform: scale(.6);
   transition: opacity .3s, transform .45s var(--ease-out);
 }
 .cursor.is-label .cursor-label { opacity: 1; transform: none; }
@@ -155,7 +155,6 @@ em { font-style: italic; }
   font-family: var(--serif); font-size: 1.5rem; line-height: 1; color: var(--ink);
   letter-spacing: -.01em;
 }
-.wordmark-dot, .hero-dot { color: var(--accent); }
 .nav-links { display: flex; gap: 2rem; }
 .nav-links a {
   position: relative; font-size: 14px; font-weight: 500; color: var(--muted);
@@ -237,9 +236,12 @@ html[data-theme="dark"] .icon-moon { opacity: 0; transform: rotate(90deg) scale(
 .btn .arrow { transition: transform .5s var(--ease-out); }
 .btn:hover .arrow { transform: translateX(4px); }
 .btn--solid { background: var(--ink); color: var(--paper); }
-.btn--solid:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn--solid:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
 .btn--ghost { color: var(--ink); }
 .btn--ghost:hover { background: var(--ink); color: var(--paper); }
+/* Accent button (hero): purple, turns ink on hover */
+.btn--accent { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.btn--accent:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 
 .ulink {
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
@@ -364,6 +366,13 @@ html[data-theme="dark"] .icon-moon { opacity: 0; transform: rotate(90deg) scale(
   border-top: 1px solid var(--rule);
 }
 .hero-facts dt { color: var(--muted); margin-bottom: .5rem; }
+/* "Currently" gets a live dot in the accent color */
+.hero-facts dt.is-now { color: var(--accent); display: flex; align-items: center; gap: .55rem; }
+.live-dot { position: relative; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.live-dot::after {
+  content: ""; position: absolute; inset: -1px; border-radius: 50%;
+  border: 1px solid var(--accent); animation: pulse 2.4s var(--ease-out) infinite;
+}
 .hero-facts dd {
   font-size: 14px; line-height: 1.5; color: var(--ink);
   display: flex; align-items: center; gap: 1.25rem;
@@ -478,7 +487,7 @@ html[data-theme="dark"] .icon-moon { opacity: 0; transform: rotate(90deg) scale(
   font-family: var(--serif); font-size: clamp(1.45rem, 2.2vw, 1.95rem); line-height: 1.1;
   color: var(--ink); margin-top: .4rem;
 }
-.journey-stop.is-next .journey-place { color: var(--ink-2); font-style: italic; }
+.journey-stop.is-next .journey-place { color: var(--ink-2); }
 .journey-note { font-size: 14.5px; color: var(--muted); margin-top: .45rem; line-height: 1.45; }
 
 /* About: live fan panel */
@@ -493,7 +502,7 @@ html[data-theme="dark"] .icon-moon { opacity: 0; transform: rotate(90deg) scale(
   font-family: var(--serif); font-size: clamp(1.7rem, 2.8vw, 2.4rem); line-height: 1.12;
   letter-spacing: -.01em; color: var(--ink);
 }
-.fan-line em { color: var(--accent); }
+.fan-line em { color: var(--accent); font-style: normal; }
 .fan-teams { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.75rem; align-content: start; }
 .fan-team {
   display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .15rem .8rem;
@@ -817,7 +826,7 @@ html[data-theme="dark"] .icon-moon { opacity: 0; transform: rotate(90deg) scale(
   font-size: clamp(4.2rem, 15vw, 13rem); line-height: .88; letter-spacing: -.04em;
   color: var(--ink); margin: clamp(2rem, 4vw, 3rem) 0 clamp(2rem, 4vw, 3rem);
 }
-.contact-title em { color: var(--accent); }
+.contact-title .accent, .about-heading .accent { color: var(--accent); }
 .contact-lede { max-width: 54ch; font-size: 1.12rem; }
 .contact-mail {
   display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem;
@@ -989,7 +998,7 @@ html.drawer-lock { overflow: hidden; }
 
 @media (max-width: 640px) {
   body { font-size: 16px; }
-  .hero-top span:last-child { display: none; }
+  .hero-top > span:last-child { display: none; }
   .hero-name { font-size: 19vw; }
   .hero-name .line + .line { padding-left: 0; }
   .hero-facts { grid-template-columns: 1fr; gap: 1rem; }
